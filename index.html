@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VStv - Video Streaming</title>
+    <meta name="description"
+        content="VStv - Your premium video streaming destination. Watch trending videos, explore categories, and discover new content.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+    <!-- Top Bar -->
+    <div id="top-bar">
+        <div class="top-bar-inner">
+            <div class="top-bar-links">
+                <a href="#" id="nav-upload-top"><i class="fas fa-cloud-upload-alt"></i> Upload</a>
+                <a href="#" id="nav-get-verified"><i class="fas fa-check-circle"></i> Get Verified</a>
+            </div>
+            <div class="top-bar-actions">
+                <a href="#" id="btn-login-top"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="#" id="btn-register-top"><i class="fas fa-user-plus"></i> Register</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="header-inner">
+            <a href="#/" class="logo" id="logo">
+                <span class="logo-vs">VS</span><span class="logo-tv">tv</span>
+            </a>
+            <div class="search-container" id="search-container">
+                <input type="text" id="search-input" placeholder="Search videos, channels, categories..." autocomplete="off">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+                <div class="search-suggestions" id="search-suggestions"></div>
+            </div>
+            <div class="header-right">
+                <a href="#" class="header-icon-btn" id="btn-theme-toggle" title="Toggle theme"><i
+                        class="fas fa-moon"></i></a>
+                <a href="#" class="header-icon-btn" id="btn-messages" title="Messages"><i
+                        class="fas fa-envelope"></i></a>
+                <a href="#" class="header-icon-btn" id="btn-notifications" title="Notifications"><i
+                        class="fas fa-bell"></i></a>
+                <a href="#" class="btn-primary" id="btn-login-header"><i class="fas fa-user"></i> Login</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav id="main-nav">
+        <div class="nav-inner">
+            <div class="nav-links" id="nav-links">
+                <a href="#/" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a>
+                <a href="#/popular" class="nav-link" data-page="popular"><i class="fas fa-fire"></i> Popular</a>
+                <a href="#/newest" class="nav-link" data-page="newest"><i class="fas fa-clock"></i> Newest</a>
+                <a href="#/categories" class="nav-link" data-page="categories"><i class="fas fa-th-large"></i>
+                    Categories</a>
+            </div>
+            <div class="nav-more-wrapper">
+                <button class="nav-more-btn" id="nav-more-btn"><i class="fas fa-sliders-h"></i> Filter</button>
+                <div class="nav-more-dropdown" id="nav-more-dropdown">
+                    <div class="dropdown-section">
+                        <div class="dropdown-label">Sort by</div>
+                        <button class="filter-btn active" data-sort="newest"><i class="fas fa-clock"></i> Newest</button>
+                        <button class="filter-btn" data-sort="most-viewed"><i class="fas fa-fire"></i> Most Viewed</button>
+                        <button class="filter-btn" data-sort="top-rated"><i class="fas fa-star"></i> Top Rated</button>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="#/messages" class="nav-link dropdown-nav-link" data-page="messages"><i
+                            class="fas fa-envelope"></i> Messages</a>
+                    <a href="#/channels" class="nav-link dropdown-nav-link" data-page="channels"><i
+                            class="fas fa-tv"></i> Channels</a>
+                    <a href="#/playlists" class="nav-link dropdown-nav-link" data-page="playlists"><i
+                            class="fas fa-list"></i> Playlists</a>
+                    <a href="#/favorites" class="nav-link dropdown-nav-link" data-page="favorites"><i
+                            class="fas fa-heart"></i> Favorites</a>
+                    <a href="#/watch-later" class="nav-link dropdown-nav-link" data-page="watch-later"><i
+                            class="fas fa-clock"></i> Watch Later</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content Area -->
+    <div id="app-container">
+        <!-- Sidebar -->
+        <aside id="sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Menu</h3>
+                <div class="tag-list">
+                    <a href="#/" class="tag-item"><i class="fas fa-home"></i> Home</a>
+                    <a href="#/trending" class="tag-item"><i class="fas fa-chart-line"></i> Trending</a>
+                    <a href="#/popular" class="tag-item"><i class="fas fa-fire"></i> Popular</a>
+                    <a href="#/watch-later" class="tag-item"><i class="fas fa-clock"></i> Watch Later</a>
+                    <a href="#/favorites" class="tag-item"><i class="fas fa-heart"></i> Favorites</a>
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Popular Tags</h3>
+                <div class="tag-list" id="sidebar-tags"></div>
+            </div>
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Top Channels</h3>
+                <div class="channel-list" id="sidebar-channels"></div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="main-content">
+            <!-- Dynamic content rendered here by JS -->
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer id="main-footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#/" class="footer-logo">
+                        <span class="logo-vs">VS</span><span class="logo-tv">tv</span>
+                    </a>
+                    <p class="footer-desc">Your premium destination for video streaming. Discover trending movies or videos and encounter new rising conternt creators.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-reddit"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <a href="#/">Home</a>
+                    <a href="#/trending">Trending</a>
+                    <a href="#/newest">Newest</a>
+                    <a href="#/popular">Most Popular</a>
+                    <a href="#/categories">Categories</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Community</h4>
+                    <a href="#/channels">Channels</a>
+                    <a href="#/playlists">Playlists</a>
+                    <a href="#/creators">Creators</a>
+                    <a href="#">Forum</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">DMCA</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 VStv. All rights reserved.</p>
+                <div class="footer-lang">
+                    <i class="fas fa-globe"></i>
+                    <select id="language-select">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="de">Deutsch</option>
+                        <option value="fr">Français</option>
+                        <option value="ja">日本語</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="modal-login">
+        <div class="modal">
+            <button class="modal-close" id="modal-login-close"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <span class="logo-vs">VS</span><span class="logo-tv">tv</span>
+                <h2>Welcome Back</h2>
+                <p>Sign in to your account</p>
+            </div>
+            <form class="modal-form" id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email or Username</label>
+                    <input type="text" id="login-email" placeholder="Enter your email or username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="password-input">
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                        <button type="button" class="toggle-password"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label class="checkbox-label"><input type="checkbox"> Remember me</label>
+                    <a href="#" class="form-link">Forgot password?</a>
+                </div>
+                <button type="submit" class="btn-submit">Sign In</button>
+                <div class="form-divider"><span>or continue with</span></div>
+                <div class="social-login">
+                    <button type="button" class="btn-social"><i class="fab fa-google"></i> Google</button>
+                    <button type="button" class="btn-social"><i class="fab fa-twitter"></i> Twitter</button>
+                </div>
+                <p class="form-footer">Don't have an account? <a href="#" id="switch-to-register">Sign Up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="modal-register">
+        <div class="modal">
+            <button class="modal-close" id="modal-register-close"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <span class="logo-vs">VS</span><span class="logo-tv">tv</span>
+                <h2>Create Account</h2>
+                <p>Join the VStv community</p>
+            </div>
+            <form class="modal-form" id="register-form">
+                <div class="form-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" placeholder="Choose a username" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <div class="password-input">
+                        <input type="password" id="reg-password" placeholder="Create a password" required>
+                        <button type="button" class="toggle-password"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-confirm">Confirm Password</label>
+                    <div class="password-input">
+                        <input type="password" id="reg-confirm" placeholder="Confirm your password" required>
+                        <button type="button" class="toggle-password"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <label class="checkbox-label"><input type="checkbox" required> I agree to the <a href="#">Terms of
+                        Service</a> and <a href="#">Privacy Policy</a></label>
+                <button type="submit" class="btn-submit">Create Account</button>
+                <div class="form-divider"><span>or continue with</span></div>
+                <div class="social-login">
+                    <button type="button" class="btn-social"><i class="fab fa-google"></i> Google</button>
+                    <button type="button" class="btn-social"><i class="fab fa-twitter"></i> Twitter</button>
+                </div>
+                <p class="form-footer">Already have an account? <a href="#" id="switch-to-login">Sign In</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal-overlay" id="modal-upload">
+        <div class="modal modal-large">
+            <button class="modal-close" id="modal-upload-close"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h2><i class="fas fa-cloud-upload-alt"></i> Upload Video</h2>
+                <p>Share your content with the VStv community</p>
+            </div>
+            <form class="modal-form" id="upload-form">
+                <div class="upload-drop-zone" id="upload-drop-zone">
+                    <div class="upload-zone-content" id="upload-zone-default">
+                        <i class="fas fa-film"></i>
+                        <h3>Drag & drop your video here</h3>
+                        <p>or click to browse files</p>
+                        <span class="upload-formats">MP4, WebM, AVI • Max 2GB</span>
+                    </div>
+                    <div class="upload-zone-content" id="upload-zone-selected" style="display: none;">
+                        <i class="fas fa-file-video" style="font-size: 48px; color: var(--primary); margin-bottom: 12px;"></i>
+                        <h3 id="selected-file-name">filename.mp4</h3>
+                        <p id="selected-file-size">12.5 MB</p>
+                        <button type="button" class="btn-remove-file" id="btn-remove-file"><i class="fas fa-trash-alt"></i> Remove file</button>
+                    </div>
+                    <input type="file" id="upload-file" accept="video/*" hidden>
+                </div>
+                <div class="form-group">
+                    <label for="upload-title">Title</label>
+                    <input type="text" id="upload-title" placeholder="Enter video title" required>
+                </div>
+                <div class="form-group">
+                    <label for="upload-desc">Description</label>
+                    <textarea id="upload-desc" rows="3" placeholder="Describe your video"></textarea>
+                </div>
+                <div class="form-row-2col">
+                    <div class="form-group">
+                        <label for="upload-category">Category</label>
+                        <select id="upload-category">
+                            <option value="">Select category</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="upload-tags">Tags</label>
+                        <input type="text" id="upload-tags" placeholder="Separate with commas">
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit"><i class="fas fa-upload"></i> Upload Video</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-container"></div>
+
+    <!-- Back to Top -->
+    <button id="btn-back-top" title="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget" id="chat-widget">
+        <div class="chat-header">
+            <div class="chat-header-info">
+                <div class="chat-avatar" id="chat-avatar">C</div>
+                <div class="chat-name" id="chat-name">ChannelName</div>
+            </div>
+            <button class="chat-close" id="chat-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="chat-message received">
+                Hi there! Thanks for reaching out. How can I help you today?
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off">
+            <button id="chat-send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal-overlay" id="modal-edit-profile">
+        <div class="modal">
+            <button class="modal-close" id="modal-edit-profile-close"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h2><i class="fas fa-user-edit"></i> Edit Profile</h2>
+                <p>Customize your public identity</p>
+            </div>
+            <form class="modal-form" id="edit-profile-form">
+                <div class="form-group">
+                    <label for="edit-username">Display Name</label>
+                    <input type="text" id="edit-username" placeholder="Enter your display name" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-avatar">Profile Picture URL</label>
+                    <input type="url" id="edit-avatar" placeholder="https://example.com/photo.jpg">
+                </div>
+                <div class="form-group">
+                    <label for="edit-bio">Bio</label>
+                    <textarea id="edit-bio" rows="3" placeholder="Tell the world about yourself"></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Get Verified Modal -->
+    <div class="modal-overlay" id="modal-verify">
+        <div class="modal modal-large">
+            <button class="modal-close" id="modal-verify-close"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h2><i class="fas fa-check-circle" style="color:var(--primary)"></i> Get Verified</h2>
+                <p>Apply for creator verification on VStv</p>
+            </div>
+            <form class="modal-form" id="verify-form">
+                <div style="background:var(--primary-dim);border:1px solid var(--primary);border-radius:var(--radius-lg);padding:20px;margin-bottom:20px;">
+                    <h3 style="color:var(--primary);margin-bottom:12px;font-size:16px;"><i class="fas fa-star"></i> Verification Benefits</h3>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;color:var(--text-secondary);">
+                        <div><i class="fas fa-check" style="color:var(--primary);margin-right:6px;"></i> Verified badge on profile</div>
+                        <div><i class="fas fa-check" style="color:var(--primary);margin-right:6px;"></i> Priority in search results</div>
+                        <div><i class="fas fa-check" style="color:var(--primary);margin-right:6px;"></i> Access to analytics</div>
+                        <div><i class="fas fa-check" style="color:var(--primary);margin-right:6px;"></i> Custom channel URL</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="verify-channel">Channel Name</label>
+                    <input type="text" id="verify-channel" placeholder="Your channel name" required>
+                </div>
+                <div class="form-group">
+                    <label for="verify-category">Content Category</label>
+                    <select id="verify-category" required>
+                        <option value="">Select your primary category</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="verify-subscribers">Current Subscriber Count</label>
+                    <input type="number" id="verify-subscribers" placeholder="e.g. 10000" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="verify-reason">Why should you be verified?</label>
+                    <textarea id="verify-reason" rows="4" placeholder="Tell us about your content, audience, and why you deserve verification..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="verify-links">Social Media Links</label>
+                    <input type="text" id="verify-links" placeholder="Twitter, Instagram, Website (comma separated)">
+                </div>
+                <div id="verify-status" style="display:none;margin-bottom:16px;"></div>
+                <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Submit Verification Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- AI Assistant Panel -->
+    <div class="ai-assistant" id="ai-assistant">
+        <div class="ai-header">
+            <div class="ai-header-info">
+                <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+                <div>
+                    <div class="ai-name">VStv AI Assistant</div>
+                    <div class="ai-status">Online • Ready to help</div>
+                </div>
+            </div>
+            <button class="ai-close" id="ai-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="ai-messages" id="ai-messages">
+            <div class="ai-message bot">
+                <div class="ai-msg-avatar"><i class="fas fa-robot"></i></div>
+                <div class="ai-msg-content">
+                    <p>👋 Hi! I'm the VStv AI Assistant. I can help you with:</p>
+                    <div class="ai-suggestions">
+                        <button class="ai-suggestion-btn" onclick="window.VStv.aiAsk('recommend trending videos')">🔥 Trending Videos</button>
+                        <button class="ai-suggestion-btn" onclick="window.VStv.aiAsk('find popular channels')">📺 Popular Channels</button>
+                        <button class="ai-suggestion-btn" onclick="window.VStv.aiAsk('how to upload a video')">📤 How to Upload</button>
+                        <button class="ai-suggestion-btn" onclick="window.VStv.aiAsk('how to get verified')">✅ Get Verified</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="ai-input-area">
+            <input type="text" id="ai-input" placeholder="Ask me anything..." autocomplete="off">
+            <button id="ai-send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <button class="ai-fab" id="ai-fab" title="AI Assistant">
+        <i class="fas fa-robot"></i>
+        <span class="ai-fab-pulse"></span>
+    </button>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
